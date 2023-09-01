@@ -1,0 +1,7 @@
+This page is incomplete.
+
+TODO:
+- Describe what a Source is in general and how Obtainium determines what Source to use based on URL input, and mention that you can manually override a Source but this means being more specific about your URL (use Cheogram as an example).
+- Mention that adding a Source requires that for any app from the Source, it can provide a version (or pseudo-version) and APK URL(s) for every release (at least the latest one), with optional data like Author, package ID, release date, etc. also being nice to have.
+- Have a section on release filtering, talk about how there are so many different ways app releases could be handled (naming, tagging, APK distribution, multiple OS types or different releases for OS, etc.) and how it isn't possible to have app logic that handles all of it (give some examples like Brave browser). Introduce regular expressions as a way for power users to deal with such edge cases by specifying their own release filters. Also mention APK filters as a similar way to reduce friction by removing the need for the user to always manually pick from a list of APKs. Mention the built-in best-effort APK filter for CPU architecture (toggle). Screenshots and examples may be useful here.
+- Have a section on the the HTML Source as a generic fallback and a way to deal with app-specific Sources without bloating the app (give an example).
