@@ -85,7 +85,6 @@ This piece of code defines how the various "standard" formats are generated: htt
 It's always possible to expand this to add more support but this requires careful consideration. For example if an app reports `1.2` but the source says `1.2-4`, should we strip off the number `4` and say the two are the same so no update? This may be fine for some apps but not others.
 
 If version detection is disabled for an app, you may occasionally run into inconsistencies between the real version of the app installed on your system and the version shown in the Obtainium UI. This should only happen in two cases:
-
 1. If an app's version changes outside of Obtainium (for example if it gets updated by Google Play)
 2. If an attempt to silently update the app in the background fails
 
@@ -95,12 +94,23 @@ See also: https://github.com/ImranR98/Obtainium/issues/946#issuecomment-17417455
 
 ## Background Updates
 
-***TODO***:
-- Describe that update checking can be done manually in the UI (per-app or all together), but that the main utility of Obtainium is in background update checking.
-- This is done in scheduled tasks (interval can be changed).
-    - If any error is encountered, the task is paused and retried after a specific period of time (wait time depends on the error).
-    - After update checking is complete, any pending updates fall into two categories based on whether or not they can be silently updated in the background. Any apps that can be updated in the background are updated, while a notification is shown for the rest.
-- Mention the requirements for BG update eligibility (OS, App target SDK, setting enabled in Obtainium and App not exempted, and only 1 APK available after filters). Mention that installs are done on an asynchronous best-effort basis due to Flutter plugin limitations, so if an update fails, you won't be notified (you'll only find out when you open Obtainium and see that the update is still pending).
+Obtainium checks for app updates in the background on a regular basis. You can control the frequency of these update tasks on the settings page.
+
+After a background update checking task is completed, any updates found fall into 2 categories:
+1. Updates that can be applied in the background
+2. Updates that can not be applied in the background
+
+For an update to be automatically installed in the background (silent update), certain criteria should be met:
+- The OS must be Android 12 or higher
+- The app being installed must target a [recent Android API](https://developer.android.com/reference/android/content/pm/PackageInstaller.SessionParams#setRequireUserAction(int))
+- The previous version of the app was installed by Obtainium
+- You have not disabled background updates in Obtainium (neither universally nor for this app in particular)
+- There is only one APK available for the update (or the additional options for the app have been configured to filter out all but one APK)
+
+
+Any updates that meet these criteria are installed in the background. For the rest, the user is notified that an update is available.
+
+Note that due to technical limitations, background updates can only be installed on an asynchronous, best-effort basis. So if a background update fails to install, you will not be notified.
 
 # App Sources
 
@@ -142,9 +152,23 @@ Aside from those, each app has additional source-specific options.
 
 ## HTML
 
-***TODO***:
-- Not just a fallback, also a way to deal with app-specific Sources without bloating the app (give an example).
-- Adapt: https://github.com/ImranR98/Obtainium/issues/954#issuecomment-1745970526
+The 'HTML' source is a fallback option for any app sources that are not explicitly supported by Obtainium. Because of its flexibility, it is also a way of supporting niche, less popular sources without bloating the app.
+
+The HTML Source works in this way:
+1. It sends a request to the source URL provided by the user, and parses the response as HTML. It then looks for links on the page.
+2. It filters out certain links. By default, this is any link that doesn't end in `.apk` but you can use "Custom APK Link Filter" to specify your own filter.
+3. It sorts the remaining links. This sorting is alphanumeric sorting on the whole link, but you can choose to sort by only the last segment of the link. This last segment is usually the filename but may not be if you used your own filter in step 2.
+4. It applies yet another optional user-defined filter on all remaining links. The difference between this filter and the one from step 2 is that this one is a more general filter that all Sources have - it is inherited from the parent `AppSource` class. It's probably easier to use this in some situations rather than having a single more complicated regular expression in step 2. It is also useful when used in combination with the intermediate link option.
+5. Of the remaining links, it picks the first one (or the last one if you enabled the reverse option).
+6. Now that we have the final APK link, we need a unique release ID to go with it so that when the ID changes, we know the app has an update available. For other Sources, the unique release ID is the app version, but for the HTML Source, it might not be possible to extract a version string. So by default, this is just a hash of the link.
+    - However, links often have version strings embedded within them. Obtainium can't know how to extract these on its own (different websites would have different ways of doing it), so the user can choose to specify a regular expression that can be applied to the link in order to extract the version  - this is what the "Version Extraction" field is for.
+    - But often it can be difficult to come up with a regular expression that accurately matches the version while excluding extra characters. For this, we have the "Match Group" option that lets the user specify which group in the regular expression we should use as a version.
+    - The version extraction feature isn't really necessary - using link hashes is easier and more reliable. Some users might just want it since having the real version looks nicer/more accurate and it allows Obtainium, in most cases, to use [version detection](#version-detection).
+
+As for the "Intermediate Link" filter, if this is used, the HTML Source works as follows (see [issue #820](https://github.com/ImranR98/Obtainium/issues/820) for a situation where this is useful):
+1. It looks for links on an HTML page.
+2. It filters out any links that don't match the intermediate link filter.
+3. It grabs the first remaining link (no reverse option here), and then feeds that link as the input for the normal HTML Source process described previously.
 
 ## Other Sources
 
