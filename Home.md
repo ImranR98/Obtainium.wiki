@@ -45,15 +45,53 @@ This page provides various UI and behaviour settings, including the option to en
 
 ## Basics
 
-***TODO***:
-- Each app has a source with its own extraction logic.
-- Adding a Source requires that for any app from the Source, it can provide a version (or pseudo-version) and APK URL(s) for every release (at least the latest one), with optional data like Author, package ID, release date, etc. also being nice to have.
-- There are so many different ways app releases could be handled (naming, tagging, APK distribution, multiple OS types or different releases for OS, etc.) - it isn't possible to have app logic that handles all of it (give some examples like Brave browser). Introduce [regular expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions) or "regex" as a way for power users to deal with such edge cases by specifying their own release filters. Specific filters to be shown in the sources section.
+When you add an app URL to Obtainium, you must pick an app [Source](#app-sources). Sources define how app info and APK files will be extracted from the URL you enter. Most of the time, Obtainium will automatically select the appropriate source to use - when this is not possible, a 'Source Override' dropdown will be presented.
+
+At minimum, an app source must provide the following data for its apps:
+- The app version (or a 'pseudo-version' - an identifier that changes for each new version of the app)
+- An APK download URL that corresponds to the version that was provided.
+
+App sources may also provide other info - these enable extra features or UI benefits. For example:
+- The app author's name
+- The app's package ID
+- The release date of the latest version
+- Info for previous versions of the app
+
+In an ideal world, each app source would provide all required info in a straightforward way - with a single app per given URL with all required info provided in a standard format. However this is often not the case - there are many different ways app releases are handled even by the same source, so it isn't possible to have a fixed set of steps to handle them all. For this reason, you are presented with various additional options when adding an app, and these can be used to modify the way app info will be extracted. While the defaults work for most apps, you may want to understand these options to deal with edge cases - more info in the [App Sources](#app-sources) section below.
+
+Note: Many filter settings in Obtainium (including many source-specific options) make use of [regular expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions) - you should be familiar with these.
 
 ## Version Detection
 
-***TODO***:
-- Adapt https://github.com/ImranR98/Obtainium/issues/946#issuecomment-1741745587
+When Obtainium is tracking an app that is currently installed, it grabs the version of the app from Android and compares it to the version string provided by the source. It then compares the two to decide whether an update is available or whether the install status of the app has changed. This comparison can only be made if the two versions follow the same format, which may not always be the case. For example, you could have any of these cases among others:
+
+1. [Obtainium](https://github.com/ImranR98/Obtainium/releases/tag/v0.14.21-beta) from GitHub:
+   - Android-reported app version: `0.14.21`
+   - Source-reported version: `v0.14.21-beta` 
+2. [Cheogram](https://git.singpolyma.net/cheogram-android/refs/2.12.8-2) from GitHub:
+   - Android-reported app version: `2.12.8-2+free`
+   - Source-reported version: `2.12.8-2`
+3. [Tor](https://www.torproject.org/download/) from a webpage:
+   - Android-reported app version: `102.2.1-Release (12.5.6)`
+   - Source-reported version: none (no version string is provided by this HTML source so a URL hash is used instead as a 'pseudo-version')
+4. [Quotable](https://github.com/Lijukay/Qwotable/releases/tag/v10) from GitHub:
+   - Android-reported app version: `1`
+   - Source-reported version: `v10` 
+
+Obtainium stores a list of "standard" formats which it uses to make this comparison (like `x.y.z` or `x.y`). If both versions being compared conform to the same format, the comparison will be made. If not, version detection will be disabled for that app. In some cases, Obtainium will strip off extra parts from the source string if doing so would result in a standard version (like how `v` and `-beta` are removed from Obtainium's `v0.14.21-beta`), then it can make the comparison. We never try to strip parts off the "real" OS-provided version.
+
+This piece of code defines how the various "standard" formats are generated: https://github.com/ImranR98/Obtainium/blob/main/lib/providers/apps_provider.dart#L64
+
+It's always possible to expand this to add more support but this requires careful consideration. For example if an app reports `1.2` but the source says `1.2-4`, should we strip off the number `4` and say the two are the same so no update? This may be fine for some apps but not others.
+
+If version detection is disabled for an app, you may occasionally run into inconsistencies between the real version of the app installed on your system and the version shown in the Obtainium UI. This should only happen in two cases:
+
+1. If an app's version changes outside of Obtainium (for example if it gets updated by Google Play)
+2. If an attempt to silently update the app in the background fails
+
+In those cases, version detection would allow Obtainium to detect that the app's real OS version has changed and update it's internal records accordingly. If version detection is disabled, you would need to manually correct the inconsistency.
+
+See also: https://github.com/ImranR98/Obtainium/issues/946#issuecomment-1741745587
 
 ## Background Updates
 
