@@ -27,15 +27,17 @@ For most sources, you don't need to be exact with the URL you enter; for example
    - For example, the Tor Android APK is at `https://www.torproject.org/download/` so entering only `https://www.torproject.org/` would not work.
 2. When manually picking a source (overriding Obtainium's HTML fallback choice)
 
-This page also lets you search for apps. Searches from this page are be performed across all searchable sources (to search one specific source only, see the [Import/Export](#importexport-page) page). Note that just because an app shows up in the search results does not mean it will be added successfully - it still needs to fulfill all other criteria.
+This page also lets you search for apps across sources that support this feature (the [Import/Export](#importexport-page) page also provides a separate search tool). Note that just because an app shows up in the search results does not mean it will be added successfully - it still needs to fulfill all other criteria.
 
 Finally, this page lists all supported sources, along with additional info such as whether a source is searchable.
 
 ## Import/Export Page
 
-This page lets you export your Obtainium data so that it can be imported later. You can also enable automatic exports that happen whenever any data changes. Note that the "data" exported includes your list of apps and the app-specific configuration for each, but it does not include any Obtainium settings.
+This page lets you export your Obtainium data so that it can be imported later. You can also enable automatic exports that happen whenever any data changes.
 
-This page also provides various other ways of importing large numbers of apps, along with a separate search menu for each source that supports search.
+This page also provides various other ways of importing large numbers of apps, including through search.
+
+The search tool on this page also lets you search sources that require you to specify the source host/domain, such as [third-party F-Droid repos](#f-droid-third-party-repo).
 
 ## Settings Page
 
@@ -173,5 +175,5 @@ As for the "Intermediate Link" filter, if this is used, the HTML Source works as
 
 - Codeberg: This source is almost identical to GitHub in its additional options.
 - F-Droid: Any app from F-Droid is likely to be [signed](https://developer.android.com/studio/publish/app-signing) with a different key than releases of the same app from other sources. This means that trying to update from an F-Droid release of a given app to a release from another source (for example GitHub) is likely to fail.
-- Any Source that does not have a specific host associated with it (like [third party F-Droid repos](#f-droid-third-party-repo), Jenkins instances, and SourceHut instances) will not be automatically recognized by Obtainium. You must manually pick the right source from the "Override Source" dropdown.
+- Any Source that does not have a specific host associated with it (like [third-party F-Droid repos](#f-droid-third-party-repo), Jenkins instances, and SourceHut instances) will not be automatically recognized by Obtainium. You must manually pick the right source from the "Override Source" dropdown.
 - Some sources (like APKPure) may provide [XAPK files](https://apkpure.com/xapk.html) instead of APK files. Obtainium's XAPK support is incomplete and may not work reliably.
