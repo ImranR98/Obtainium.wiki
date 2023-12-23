@@ -88,7 +88,7 @@ It's always possible to expand that code to add support for more formats, but th
 
 Version detection being turned off should not usually have a significant impact on day-to-day use. If version detection is disabled for an app, you may occasionally run into inconsistencies between the real version of the app installed on your system and the version shown in the Obtainium UI. This should only happen in two cases:
 1. If an app's version changes due to actions taken outside of Obtainium (for example if it gets updated by Google Play)
-2. If an attempt by Obtainium to silently update the app in the background fails
+2. If an attempt by Obtainium to [silently update](#background-updates) the app in the background fails
 
 In such cases, Obtainium would not be able to detect that the app's real OS version has changed and so it would not update its internal records accordingly - you would need to manually correct the inconsistency.
 
@@ -98,21 +98,20 @@ See also: https://github.com/ImranR98/Obtainium/issues/946#issuecomment-17417455
 
 Obtainium checks for app updates in the background on a regular basis. You can control the frequency of these update tasks on the settings page.
 
-After a background update checking task is completed, any updates found fall into 2 categories:
+After a background update checking task is completed, any available updates are divided into 2 categories:
 1. Updates that can be applied in the background
-2. Updates that can not be applied in the background
+2. Updates that cannot be applied in the background
 
-For an update to be automatically installed in the background (silent update), certain criteria should be met:
+For an update to be automatically installed in the background (AKA a silent update), certain criteria should be met:
 - The OS must be Android 12 or higher
-- The app being installed must target a [recent Android API](https://developer.android.com/reference/android/content/pm/PackageInstaller.SessionParams#setRequireUserAction(int))
-- The previous version of the app was installed by Obtainium
-- You have not disabled background updates in Obtainium (neither universally nor for this app in particular)
-- There is only one APK available for the update (or the additional options for the app have been configured to filter out all but one APK)
+- The app being installed must target a [recent Android API level](https://developer.android.com/reference/android/content/pm/PackageInstaller.SessionParams#setRequireUserAction(int))
+- The currently installed version of the app must have been installed by Obtainium
+- You must have background updates enabled in Obtainium (both universally and for this app in particular - this is the default)
+- If there are multiple APKs available for the update, the additional options for that app must be configured such that Obtainium can filter these down to one APK
 
+Each available update is downloaded and installed if possible, and the user is then notified either of the update's availability or that it was installed in the background.
 
-Any updates that meet these criteria are installed in the background. For the rest, the user is notified that an update is available.
-
-Note that due to technical limitations, background updates can only be installed on an asynchronous, best-effort basis. So if a background update fails to install, you will not be notified.
+Note that due to technical limitations, background updates can only be installed on an asynchronous, best-effort basis. So if a background update fails to install, you will not be notified of the error.
 
 # App Sources
 
