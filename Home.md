@@ -47,7 +47,7 @@ This page provides various UI and behaviour settings, including the option to en
 
 ## Basics
 
-When you add an app URL to Obtainium, you must pick an app [Source](#app-sources). Sources define how app info and APK files will be extracted from the URL you enter. Most of the time, Obtainium will automatically select the appropriate source to use - when this is not possible, a "Source Override" dropdown will be presented.
+When you add an app URL to Obtainium, you must pick an app [Source](#app-sources). Sources define how app info and APK files will be extracted from the URL you enter. Most of the time, Obtainium will automatically select the appropriate source to use - when this is not possible, an "Override Source" dropdown will be presented.
 
 At minimum, an app source must provide the following data for its apps:
 - The app version (or a 'pseudo-version' - an identifier that changes for each new version of the app)
@@ -120,23 +120,23 @@ The way that an app is added, checked for updates, and installs will vary depend
 The following options are available for all apps regardless of source:
 - Track-Only: Enabling this toggle allows you to receive update notifications for apps without attempting to actually download their APKs. This is useful to track updates for apps where no APKs are available, or where they cannot easily be extracted by Obtainium. Some sources are exclusively track-only - for example [ApkMirror](#apkmirror). Note that [version detection](#version-detection) will not work for any apps added as track-only.
 - Version Detection: See the section on [version detection](https://www.apkmirror.com/apk/instagram/instagram-instagram/).
-- Filter APKs by Regular Expression: When more than one APK is available for an app release, the user is prompted to pick one manually. Aside from being inconvenient, this means the app will not be updated silently in the background even when doing so would have otherwise been possible. This option lets the user specify a regex that can be used to match a single APK and ignore the rest.
-- Attempt to filter APKs by CPU architecture if possible: This toggle will tell Obtainium to automatically filter out any APKs that don't appear to be compatible with the user's device. The logic used to do this is very simple and is based on the APK filename, so the user may still need to do their own filtering in many cases.
-- App Name: This allows the user to specify their own name for the app instead of relying on Obtainium to find it.
+- Filter APKs by Regular Expression: When more than one APK is available for an app release, the user is prompted to pick one manually. Aside from being inconvenient, this means the app will not be updated silently in the background even when doing so would have otherwise been possible. This option lets the user specify a regular expression that can be used to filter out APK that don't match it (ideally down to one option).
+- Attempt to filter APKs by CPU architecture if possible: This toggle will tell Obtainium to automatically filter out any APKs that don't appear to be compatible with the user's device. The logic used to do this is very simple and is based on the APK filename, so it is not always reliable and the user may still need to do their own filtering in many cases.
+- App Name: This allows the user to specify their own name for the app instead of using the one Obtainium extracts.
 - Exempt from background updates: This toggle will prevent the app from being updated silently in the background even if background updates are enabled and this app would otherwise have fulfilled all criteria to be updated in the background.
 - Skip update notifications: This toggle tells Obtainium to avoid notifying the user that this app has an update available or that it was updated in the background.
 
-Aside from those, each app has additional source-specific options. Most of those are self-explanatory and may be updated frequently, so they may not be covered in this Wiki. However, some sources do have unique behaviour as explained below.
+Aside from those, each app has additional source-specific options. Most of those are self-explanatory and may be updated frequently, so they are not covered in this Wiki. However, some sources do have more unique behaviours that need more explanation, and these are covered below.
 
 ## GitHub
 
-GitHub puts a cap on the number of API requests you can make in a given period of time. Since Obtainium uses the GitHub API to grab release info, you may run into a "rate limit" error if you have more than a few dozen apps. You can get around this by getting a [Personal Access Token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) from GitHub and saving it in Obtainium's settings.
+GitHub puts a cap on the number of API requests you can make in a given period of time. Since Obtainium uses the GitHub API to grab release info, you may run into a "rate limit" error if you have more than a few dozen GitHub apps. You can get around this by getting a [Personal Access Token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) from GitHub and saving it in Obtainium's settings.
 
 GitHub also allows developers to host multiple releases of their app. This usually means older versions of the same app, but may also include pre-releases, variants, etc. - so Obtainium provides various filters that let you navigate this and grab the exact releases you are interested in.
 
 ## GitLab
 
-GitLab releases sometimes contain APKs that are attached in non-standard ways, such that Obtainium cannot get to them easily (see [this comment](https://github.com/ImranR98/Obtainium/issues/3#issuecomment-1234695412) for a more detailed explanation). The GitLab API provides a far more reliable way to extract APKs but it cannot be used without an API key. While this shouldn't be an issue for most GitLab repos, you can add your own [Personal Access Token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#create-a-personal-access-token) in Obtainium's settings for more reliable APK extraction.
+GitLab releases sometimes contain APKs that are attached in non-standard ways, such that Obtainium cannot get to them easily (see [this comment](https://github.com/ImranR98/Obtainium/issues/3#issuecomment-1234695412) for a more detailed explanation). The GitLab API provides a far more reliable way to extract APKs but it cannot be used without an API key. While this shouldn't be an issue for most GitLab repos, you can add your own [Personal Access Token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#create-a-personal-access-token) in Obtainium's settings for more reliable APK extraction in edge cases where it does turn out to be a problem.
 
 Just like GitHub, GitLab also allows developers to host older releases of the same app, so additional options are provided as appropriate.
 
@@ -144,7 +144,7 @@ Just like GitHub, GitLab also allows developers to host older releases of the sa
 
 Unlike with most other sources, F-Droid repos contain info about multiple apps all under the same URL. This means that, in addition to the repo URL, you must provide the name or ID of the app you want separately. If you're not sure what apps are available in a given repo, you can use the "Search Source" button on the [Import/Export page](#importexport-page) to find out.
 
-Note that Obtainium cannot automatically tell that a given URL points to a third-party F-Droid repo. This means that by default, adding a third-party F-Droid repo to Obtainium will result in the incorrect use of the [HTML source](#html) (a fallback source Obtainium uses for any URL it does not recognize). You must manually select "F-Droid Third Party" repo from the "Override Source" dropdown to get around this.
+Note that Obtainium cannot automatically tell that a given URL points to a third-party F-Droid repo. This means that by default, adding a third-party F-Droid repo to Obtainium will result in the incorrect use of the [HTML source](#html) (a fallback source Obtainium uses for any URL it does not recognize). You must manually select "F-Droid Third Party Repo" from the "Override Source" dropdown to get around this.
 
 ## APKMirror
 
