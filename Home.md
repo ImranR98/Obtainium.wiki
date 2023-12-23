@@ -1,6 +1,8 @@
 # Welcome to the Obtainium Wiki
 
-Obtainium's core goal is to automate the process of updating APKs that have been taken directly from source websites instead of an app store (and therefore would not normally be automatically updated). While this concept is simple, the wide variety of supported sources, APK naming, versioning, and distribution methods, and user preferences make things more complicated. This wiki explains the various settings and source-specific configuration options available. It may not be fully up to date.
+Obtainium's core goal is to automate the process of downloading and installing Android apps directly from their source websites instead of an app store. This process needs automation since Android apps (unlike PC apps) usually assume they will be updated externally by an app store, and therefore don't normally include a built-in self-update function.
+
+While this concept is simple, the wide variety of supported sources, APK naming, versioning and distribution methods, and user preferences make things more complicated. This Wiki explains the various app sources, settings, and source-specific configuration options available in Obtainium. It may not be fully up to date.
 
 # UI Overview
 
