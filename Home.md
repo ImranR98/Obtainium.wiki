@@ -128,13 +128,13 @@ Aside from those, each app has additional source-specific options. Most of those
 
 ## GitHub
 
-GitHub puts a cap on the number of API requests you can make in a given period of time. Since Obtainium uses the GitHub API to grab release info, you may run into a "rate limit" error if you have more than a few dozen GitHub apps. You can get around this by getting a [Personal Access Token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) from GitHub and saving it in Obtainium's settings.
+GitHub puts a cap on the number of API requests you can make in a given period of time. Since Obtainium uses the GitHub API to grab release info, you may run into a "rate limit" error if you have more than a few dozen GitHub apps. You can get around this by getting a [Personal Access Token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) from GitHub and saving it in Obtainium's settings (the token should only need the minimal read access permission).
 
 GitHub also allows developers to host multiple releases of their app. This usually means older versions of the same app, but may also include pre-releases, variants, etc. - so Obtainium provides various filters that let you navigate this and grab the exact releases you are interested in.
 
 ## GitLab
 
-GitLab releases sometimes contain APKs that are attached in non-standard ways, such that Obtainium cannot get to them easily (see [this comment](https://github.com/ImranR98/Obtainium/issues/3#issuecomment-1234695412) for a more detailed explanation). The GitLab API provides a far more reliable way to extract APKs but it cannot be used without an API key. While this shouldn't be an issue for most GitLab repos, you can add your own [Personal Access Token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#create-a-personal-access-token) in Obtainium's settings for more reliable APK extraction in edge cases where it does turn out to be a problem.
+GitLab releases sometimes contain APKs that are attached in non-standard ways, such that Obtainium cannot get to them easily (see [this comment](https://github.com/ImranR98/Obtainium/issues/3#issuecomment-1234695412) for a more detailed explanation). The GitLab API provides a far more reliable way to extract APKs but it cannot be used without an API key. While this shouldn't be an issue for most GitLab repos, you can add your own [Personal Access Token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#create-a-personal-access-token) in Obtainium's settings for more reliable APK extraction in edge cases where it does turn out to be a problem (the minimal `read_api` scope should be enough).
 
 Just like GitHub, GitLab also allows developers to host older releases of the same app, so additional options are provided as appropriate.
 
