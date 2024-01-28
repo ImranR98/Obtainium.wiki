@@ -117,7 +117,7 @@ The way that an app is added, checked for updates, and installs will vary depend
 
 The following options are available for all apps regardless of source:
 - Track-Only: Enabling this toggle allows you to receive update notifications for apps without attempting to actually download their APKs. This is useful to track updates for apps where no APKs are available, or where they cannot easily be extracted by Obtainium. Some sources are exclusively track-only - for example [ApkMirror](#apkmirror). Note that [version detection](#version-detection) will not work for any apps added as track-only.
-- Version Detection: See the section on [version detection](https://www.apkmirror.com/apk/instagram/instagram-instagram/).
+- Version Detection: See the section on [version detection](#version-detection).
 - Filter APKs by Regular Expression: When more than one APK is available for an app release, the user is prompted to pick one manually. Aside from being inconvenient, this means the app will not be updated silently in the background even when doing so would have otherwise been possible. This option lets the user specify a regular expression that can be used to filter out APK that don't match it (ideally down to one option).
 - Attempt to filter APKs by CPU architecture if possible: This toggle will tell Obtainium to automatically filter out any APKs that don't appear to be compatible with the user's device. The logic used to do this is very simple and is based on the APK filename, so it is not always reliable and the user may still need to do their own filtering in many cases.
 - App Name: This allows the user to specify their own name for the app instead of using the one Obtainium extracts.
