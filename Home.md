@@ -172,6 +172,5 @@ As for the "Intermediate Link" filter, if this is used, the HTML Source works as
 
 - Codeberg: This source is almost identical to GitHub in its additional options.
 - F-Droid: Any app from F-Droid is likely to be [signed](https://developer.android.com/studio/publish/app-signing) with a different key than releases of the same app from other sources. This means that trying to update from an F-Droid release of a given app to a release from another source (for example GitHub) is likely to fail.
-- SourceForge: This Source is outdated and may be removed in the future. Use the HTML source instead. See: https://github.com/ImranR98/Obtainium/issues/1479
 - Any Source that does not have a specific host associated with it (like [third-party F-Droid repos](#f-droid-third-party-repo), Jenkins instances, and SourceHut instances) will not be automatically recognized by Obtainium. You must manually pick the right source from the "Override Source" dropdown.
 - Some sources (like APKPure) may provide [XAPK files](https://apkpure.com/xapk.html) instead of APK files. Obtainium's XAPK support is incomplete and may not work reliably.
