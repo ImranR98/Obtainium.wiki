@@ -128,7 +128,7 @@ Aside from those, each app has additional source-specific options. Most of those
 
 ## GitHub
 
-GitHub puts a cap on the number of API requests you can make in a given period of time. Since Obtainium uses the GitHub API to grab release info, you may run into a "rate limit" error if you have more than a few dozen GitHub apps. You can get around this by getting a [Personal Access Token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) from GitHub and saving it in Obtainium's settings (the token should only need the minimal read access permission).
+GitHub puts a cap on the number of API requests you can make in a given period of time. Since Obtainium uses the GitHub API to grab release info, you may run into a "rate limit" error if you have more than a few dozen GitHub apps. You can get around this by getting a [Personal Access Token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) from GitHub and saving it in Obtainium's settings (the token should only need the minimal read access permission). Note: Some users have had issues with access token permissions - see here for a discussion and potential troubleshooting steps: [https://github.com/ImranR98/Obtainium/issues/1830](https://github.com/ImranR98/Obtainium/issues/1830#issuecomment-2380260101)
 
 GitHub also allows developers to host multiple releases of their app. This usually means older versions of the same app, but may also include pre-releases, variants, etc. - so Obtainium provides various filters that let you navigate this and grab the exact releases you are interested in.
 
